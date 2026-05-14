@@ -1,0 +1,19 @@
+{
+  "kind": "singleType",
+  "collectionName": "tugas_pokoks",
+  "info": {
+    "singularName": "tugas-pokok",
+    "pluralName": "tugas-pokoks",
+    "displayName": "tugas pokok"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "text": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}

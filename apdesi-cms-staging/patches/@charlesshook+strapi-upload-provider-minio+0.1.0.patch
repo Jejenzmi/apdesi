@@ -1,0 +1,44 @@
+diff --git a/node_modules/@charlesshook/strapi-upload-provider-minio/src/index.js b/node_modules/@charlesshook/strapi-upload-provider-minio/src/index.js
+index 03ce51f..46449ed 100644
+--- a/node_modules/@charlesshook/strapi-upload-provider-minio/src/index.js
++++ b/node_modules/@charlesshook/strapi-upload-provider-minio/src/index.js
+@@ -38,6 +38,7 @@ const { ReadStream } = require("fs");
+  * @property {string} accessKey
+  * @property {string} secretKey
+  * @property {Params} params
++ * @property {Params} baseUrl
+  */
+ 
+ /**
+@@ -103,10 +104,30 @@ module.exports = {
+         );
+       }
+ 
++      // build base url: prefer providerOptions.baseUrl, otherwise use endpoint[:port]
+       const protocol = providerOptions.useSSL ? "https" : "http";
+-      file.url = `${protocol}://${providerOptions.endPoint}:${providerOptions.port}/${bucket}/${fileKey}`;
++
++      // helper: remove trailing slash if present
++      const normalize = (/** @type {Params} */ s) => String(s).replace(/\/+$/, "");
++
++      const buildBaseUrl = () => {
++        if (providerOptions.baseUrl) {
++          return normalize(providerOptions.baseUrl);
++        }
++
++        const host = providerOptions.endPoint;
++        const port = providerOptions.port;
++        const hostWithPort =
++          port && ![80, 443].includes(Number(port)) ? `${host}:${port}` : host;
++
++        return `${protocol}://${hostWithPort}`;
++      };
++
++      const baseUrl = buildBaseUrl();
++      file.url = `${baseUrl}/${bucket}/${fileKey}`;
+     };
+ 
++
+     return {
+       /**
+        * Uploads a file to minio using a buffer

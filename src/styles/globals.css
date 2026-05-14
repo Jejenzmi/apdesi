@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+@import "tailwindcss";
+
+@config "../../tailwind.config.js";
+
+:root {
+  --ui-text-fgradient: #d52020;
+  --ui-text-sgradient: #6f1111;
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d52020 #f0f0f0;
+  }
+
+  /* *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--ui-primary);
+  }
+
+  *::-webkit-scrollbar-track {
+    background-color: transparent;
+  } */
+
+  /* *::selection {
+    background-color: #014ce2;
+    color: #ffffff;
+  } */
+}
+
+* {
+  font-family: "Geist", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+body {
+  background-color: #ffffff;
+}
+
+.text-highlight {
+  background-image: linear-gradient(
+    to right,
+    var(--ui-text-fgradient),
+    var(--ui-text-sgradient)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+.utils-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.utils-container-2 {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 576px) {
+  .utils-container {
+    max-width: 540px;
+  }
+  .utils-container-2 {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 768px) {
+  .utils-container {
+    max-width: 720px;
+  }
+  .utils-container-2 {
+    max-width: 780px;
+  }
+}
+
+@media (min-width: 992px) {
+  .utils-container {
+    max-width: 960px;
+  }
+  .utils-container-2 {
+    max-width: 1020px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .utils-container {
+    max-width: 1200px;
+  }
+  .utils-container-2 {
+    max-width: 1260px;
+  }
+}
+@media (min-width: 1400px) {
+  .utils-container {
+    max-width: 1400px;
+  }
+  .utils-container-2 {
+    max-width: 1460px;
+  }
+}

@@ -1,0 +1,12 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags:
+    - prod-frontend-apdesi
+  script:
+    - docker compose -f docker-compose.yml build
+    - docker compose -f docker-compose.yml up -d
+  rules:
+    - if: $CI_COMMIT_BRANCH == "production"

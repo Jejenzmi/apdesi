@@ -1,0 +1,72 @@
+[
+  {
+    "id": 2,
+    "slug": "apdesi-merah-putih-galakkan-pemberdayaan-desa",
+    "title": "APDESI Merah Putih Galakkan Pemberdayaan Desa",
+    "description": "APDESI Merah Putih memperkuat kapasitas desa melalui program inovatif dan pelatihan kewirausahaan.",
+    "content": "<h2>Pemberdayaan Desa dengan APDESI Merah Putih</h2><p>APDESI Merah Putih aktif memberikan pelatihan dan dukungan kepada perangkat desa untuk meningkatkan ekonomi lokal. Program ini mencakup pengembangan UMKM, manajemen koperasi, dan inovasi layanan publik.</p>",
+    "image": "https://picsum.photos/1200/800?random=1",
+    "category": [
+      { "id": 1, "name": "Berita", "slug": "berita" }
+    ],
+    "date": "Senin, 06 Oktober 2025",
+    "likes": 120,
+    "views": 540
+  },
+  {
+    "id": 3,
+    "slug": "koperasi-desa-merah-putih-tingkatkan-ekonomi-lokal",
+    "title": "Koperasi Desa Merah Putih Tingkatkan Ekonomi Lokal",
+    "description": "Koperasi Desa Merah Putih membantu masyarakat desa mengelola usaha dan memperluas akses pasar.",
+    "content": "<h2>Koperasi Desa Merah Putih Dorong Pertumbuhan Ekonomi</h2><p>Koperasi Desa Merah Putih menghadirkan pelatihan manajemen usaha dan akses ke modal bagi anggota. Dengan dukungan ini, usaha mikro dan kecil dapat berkembang lebih cepat.</p>",
+    "image": "https://picsum.photos/1200/800?random=2",
+    "category": [
+      { "id": 1, "name": "Berita", "slug": "berita" }
+    ],
+    "date": "Selasa, 07 Oktober 2025",
+    "likes": 95,
+    "views": 430
+  },
+  {
+    "id": 4,
+    "slug": "apdesi-merah-putih-luncurkan-program-wirausaha-muda",
+    "title": "APDESI Merah Putih Luncurkan Program Wirausaha Muda",
+    "description": "Program ini menargetkan generasi muda desa untuk menciptakan lapangan kerja baru melalui inovasi dan usaha kreatif.",
+    "content": "<h2>Inovasi dan Kreativitas di Desa</h2><p>APDESI Merah Putih memberikan dukungan penuh kepada generasi muda desa dengan pelatihan bisnis dan akses pasar digital. Program ini bertujuan untuk meningkatkan kesejahteraan warga desa dan mendorong inovasi lokal.</p>",
+    "image": "https://picsum.photos/1200/800?random=3",
+    "category": [
+      { "id": 1, "name": "Berita", "slug": "berita" }
+    ],
+    "date": "Rabu, 08 Oktober 2025",
+    "likes": 110,
+    "views": 470
+  },
+  {
+    "id": 5,
+    "slug": "koperasi-desa-merah-putih-buka-pasar-digital",
+    "title": "Koperasi Desa Merah Putih Buka Pasar Digital",
+    "description": "Pasar digital ini memungkinkan pelaku UMKM desa menjangkau konsumen lebih luas tanpa terbatas lokasi.",
+    "content": "<h2>Peningkatan Akses Pasar</h2><p>Koperasi Desa Merah Putih menghadirkan platform digital untuk memasarkan produk lokal. Inisiatif ini membantu pelaku UMKM meningkatkan penjualan dan memperkenalkan produk desa ke pasar nasional.</p>",
+    "image": "https://picsum.photos/1200/800?random=4",
+    "category": [
+      { "id": 1, "name": "Berita", "slug": "berita" }
+    ],
+    "date": "Kamis, 09 Oktober 2025",
+    "likes": 130,
+    "views": 520
+  },
+  {
+    "id": 6,
+    "slug": "apdesi-merah-putih-dorong-pelatihan-tekno-desentralisasi",
+    "title": "APDESI Merah Putih Dorong Pelatihan Tekno Desentralisasi",
+    "description": "Pelatihan teknologi berbasis digital diberikan untuk meningkatkan efisiensi administrasi desa.",
+    "content": "<h2>Transformasi Digital Desa</h2><p>APDESI Merah Putih menyelenggarakan pelatihan teknologi untuk perangkat desa agar mampu mengelola administrasi secara lebih efektif. Program ini juga mengedukasi warga tentang pentingnya literasi digital.</p>",
+    "image": "https://picsum.photos/1200/800?random=5",
+    "category": [
+      { "id": 1, "name": "Berita", "slug": "berita" }
+    ],
+    "date": "Jumat, 10 Oktober 2025",
+    "likes": 115,
+    "views": 480
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_content_lists",
+  "info": {
+    "displayName": "list"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "json",
+      "required": true
+    },
+    "ordered": {
+      "type": "boolean",
+      "required": true
+    }
+  },
+  "config": {}
+}

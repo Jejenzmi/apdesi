@@ -1,0 +1,19 @@
+{
+  "kind": "singleType",
+  "collectionName": "tentangs",
+  "info": {
+    "singularName": "tentang",
+    "pluralName": "tentangs",
+    "displayName": "tentang"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "text": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}

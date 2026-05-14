@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_content_headings",
+  "info": {
+    "displayName": "heading"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "level": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "H2",
+        "H3",
+        "H4"
+      ]
+    }
+  },
+  "config": {}
+}

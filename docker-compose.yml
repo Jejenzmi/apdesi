@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  nextjs:
+    image: apdesi-frontend:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: apdesi-frontend
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_BASE_API_URL=https://api-backend.zmidevelopment.com/api/
+    restart: unless-stopped
+    command: ["npm", "run", "start"]
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+
+      - "traefik.http.routers.apdesi-frontend-https.rule=Host(`apdesimerahputih.or.id`)"
+      - "traefik.http.routers.apdesi-frontend-https.entrypoints=websecure"
+      - "traefik.http.routers.apdesi-frontend-https.tls=true"
+      - "traefik.http.routers.apdesi-frontend-https.tls.certresolver=letsencryptresolver"
+      - "traefik.http.services.apdesi-frontend.loadbalancer.server.port=3001"
+
+      - "traefik.http.routers.apdesi-frontend-http.rule=Host(`apdesimerahputih.or.id`)"
+      - "traefik.http.routers.apdesi-frontend-http.entrypoints=web"
+      - "traefik.http.routers.apdesi-frontend-http.middlewares=redirect-to-https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+
+networks:
+  traefik:
+    external: true

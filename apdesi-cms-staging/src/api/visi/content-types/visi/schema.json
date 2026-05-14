@@ -1,0 +1,19 @@
+{
+  "kind": "singleType",
+  "collectionName": "visis",
+  "info": {
+    "singularName": "visi",
+    "pluralName": "visis",
+    "displayName": "visi"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "text": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}

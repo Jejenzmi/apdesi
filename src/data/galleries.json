@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "Peluncuran Program Simpan Pinjam Anggota",
+    "subtitle": "Koperasi Desa Merah Putih Berdayakan Ekonomi Warga",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Desa Sukamaju",
+    "date": "10 Januari 2025"
+  },
+  {
+    "id": 2,
+    "title": "Pelatihan Manajemen Keuangan Koperasi",
+    "subtitle": "Meningkatkan Kapasitas Pengurus dan Anggota",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Balai Desa Sukamaju",
+    "date": "22 Januari 2025"
+  },
+  {
+    "id": 3,
+    "title": "Rapat Anggota Tahunan (RAT) 2025",
+    "subtitle": "Transparansi dan Akuntabilitas Pengelolaan Koperasi",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Aula Koperasi Merah Putih",
+    "date": "5 Februari 2025"
+  },
+  {
+    "id": 4,
+    "title": "Kegiatan Gotong Royong dan Bazar Produk Lokal",
+    "subtitle": "Promosi Produk UMKM Desa",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Lapangan Desa Sukamaju",
+    "date": "18 Februari 2025"
+  },
+  {
+    "id": 5,
+    "title": "Pelatihan Digitalisasi Koperasi",
+    "subtitle": "Menuju Koperasi Modern dan Inovatif",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Kantor Koperasi Desa Merah Putih",
+    "date": "4 Maret 2025"
+  },
+  {
+    "id": 6,
+    "title": "Penyaluran Dana Usaha Mikro",
+    "subtitle": "Mendorong Pertumbuhan Ekonomi Desa",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Balai Desa Sukamaju",
+    "date": "20 Maret 2025"
+  },
+  {
+    "id": 7,
+    "title": "Pelatihan Kewirausahaan untuk Pemuda Desa",
+    "subtitle": "Menumbuhkan Semangat Bisnis Lokal",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Gedung Serbaguna Desa Sukamaju",
+    "date": "7 April 2025"
+  },
+  {
+    "id": 8,
+    "title": "Pameran Produk Unggulan Anggota Koperasi",
+    "subtitle": "Ajang Promosi dan Peningkatan Penjualan",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Lapangan Utama Desa Sukamaju",
+    "date": "21 Mei 2025"
+  },
+  {
+    "id": 9,
+    "title": "Sosialisasi Program Tabungan Pendidikan",
+    "subtitle": "Mendukung Pendidikan Anak Desa",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Balai Pertemuan Desa",
+    "date": "12 Juni 2025"
+  },
+  {
+    "id": 10,
+    "title": "Kegiatan Bakti Sosial dan Donor Darah",
+    "subtitle": "Koperasi Peduli Sesama",
+    "image": "https://picsum.photos/1200/800",
+    "location": "Puskesmas Desa Sukamaju",
+    "date": "1 Juli 2025"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "kind": "singleType",
+  "collectionName": "misis",
+  "info": {
+    "singularName": "misi",
+    "pluralName": "misis",
+    "displayName": "misi"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "text": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}

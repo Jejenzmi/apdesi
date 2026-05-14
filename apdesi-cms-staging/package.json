@@ -18,13 +18,13 @@
   "dependencies": {
     "@charlesshook/strapi-upload-provider-minio": "^0.1.0",
     "@strapi/plugin-cloud": "5.29.0",
-    "@strapi/plugin-users-permissions": "5.29.0",
-    "@strapi/strapi": "5.29.0",
+    "@strapi/plugin-users-permissions": "5.45.0",
+    "@strapi/strapi": "5.46.0",
     "pg": "8.8.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.0.0",
-    "styled-components": "^6.0.0"
+    "styled-components": "^6.4.1"
   },
   "devDependencies": {
     "@types/node": "^20",

@@ -1,0 +1,263 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  AUTHOR
+}
+
+enum OrgLevel {
+  DPP
+  DPD
+  DPC
+}
+
+// ─── Models ──────────────────────────────────────────────────────────────────
+
+model User {
+  id                Int       @id @default(autoincrement())
+  documentId        String    @unique @default(cuid())
+  username          String    @unique
+  email             String    @unique
+  password          String
+  confirmed         Boolean   @default(false)
+  blocked           Boolean   @default(false)
+  provider          String    @default("local")
+  role              Role      @default(AUTHOR)
+  resetPasswordToken String?
+  confirmationToken  String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  articles          Article[]
+}
+
+model Media {
+  id               Int       @id @default(autoincrement())
+  documentId       String    @unique @default(cuid())
+  name             String
+  alternativeText  String?
+  caption          String?
+  width            Int?
+  height           Int?
+  formats          Json?
+  hash             String
+  ext              String
+  mime             String
+  size             Float
+  url              String
+  previewUrl       String?
+  provider         String    @default("minio")
+  providerMetadata Json?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  articleThumbnail       Article?    @relation("ArticleThumbnail")
+  galleryMedia           Gallery?    @relation("GalleryMedia")
+  structurePhoto         Structure?  @relation("StructurePhoto")
+  desaThumbnail          DesaEntry?  @relation("DesaThumbnail")
+  potensiThumbnails      DesaPotensi[] @relation("PotensiThumbnail")
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  documentId  String    @unique @default(cuid())
+  name        String
+  slug        String    @unique
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  articles    Article[]
+}
+
+model Article {
+  id          Int       @id @default(autoincrement())
+  documentId  String    @unique @default(cuid())
+  title       String
+  slug        String    @unique
+  excerpt     String
+  content     Json?
+  views       Int       @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  authorId    Int?
+  author      User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  categoryId  Int?
+  category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  thumbnailId Int?      @unique
+  thumbnail   Media?    @relation("ArticleThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
+}
+
+model Gallery {
+  id          Int       @id @default(autoincrement())
+  documentId  String    @unique @default(cuid())
+  title       String
+  description String?
+  location    String
+  date        DateTime
+  isHeader    Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  mediaId     Int?      @unique
+  media       Media?    @relation("GalleryMedia", fields: [mediaId], references: [id], onDelete: SetNull)
+}
+
+model Structure {
+  id          Int       @id @default(autoincrement())
+  documentId  String    @unique @default(cuid())
+  name        String
+  position    String
+  quote       String
+  level       OrgLevel  @default(DPP)
+  region      String?
+  order       Int
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  photoId     Int?      @unique
+  photo       Media?    @relation("StructurePhoto", fields: [photoId], references: [id], onDelete: SetNull)
+
+  @@unique([level, order])
+}
+
+// ─── Site Settings ───────────────────────────────────────────────────────────
+
+model SiteSetting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+// ─── Single Types ─────────────────────────────────────────────────────────────
+
+model Tentang {
+  id          Int       @id @default(autoincrement())
+  text        Json?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Visi {
+  id          Int       @id @default(autoincrement())
+  text        Json?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Misi {
+  id          Int       @id @default(autoincrement())
+  text        Json?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model TugasPokok {
+  id          Int       @id @default(autoincrement())
+  text        Json?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// ─── Ensiklopedia Desa / Potensi Desa / GIS ──────────────────────────────────
+
+enum PotensiType {
+  PERTANIAN
+  PERKEBUNAN
+  PERIKANAN
+  PARIWISATA
+  KERAJINAN
+  INDUSTRI
+  BUDAYA
+  INFRASTRUKTUR
+  LAINNYA
+}
+
+model DesaEntry {
+  id            Int       @id @default(autoincrement())
+  documentId    String    @unique @default(cuid())
+  name          String
+  slug          String    @unique
+  province      String
+  regency       String
+  district      String
+  postalCode    String?
+  population    Int?
+  area          Float?
+  foundedYear   Int?
+  villageHead   String?
+  description   Json?
+  latitude      Float?
+  longitude     Float?
+  altitude      Float?
+  geoJson       Json?
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  thumbnailId   Int?      @unique
+  thumbnail     Media?    @relation("DesaThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
+
+  potensis      DesaPotensi[]
+  gisFeatures   GisFeature[]
+}
+
+model DesaPotensi {
+  id            Int         @id @default(autoincrement())
+  documentId    String      @unique @default(cuid())
+  type          PotensiType @default(LAINNYA)
+  title         String
+  description   Json?
+  publishedAt   DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  desaId        Int
+  desa          DesaEntry   @relation(fields: [desaId], references: [id], onDelete: Cascade)
+
+  thumbnailId   Int?
+  thumbnail     Media?      @relation("PotensiThumbnail", fields: [thumbnailId], references: [id], onDelete: SetNull)
+}
+
+model GisFeature {
+  id            Int       @id @default(autoincrement())
+  documentId    String    @unique @default(cuid())
+  name          String
+  featureType   String    @default("Point")
+  latitude      Float?
+  longitude     Float?
+  geoJson       Json?
+  color         String    @default("#3388ff")
+  icon          String?
+  description   String?
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  desaId        Int?
+  desa          DesaEntry? @relation(fields: [desaId], references: [id], onDelete: SetNull)
+}

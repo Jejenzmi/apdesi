@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  apdesi-backend:
+    image: apdesi-backend:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: apdesi-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      # ── HTTPS router ──────────────────────────────────────────────────
+      - "traefik.http.routers.apdesi-backend.rule=Host(`api-backend.zmidevelopment.com`)"
+      - "traefik.http.routers.apdesi-backend.entrypoints=websecure"
+      - "traefik.http.routers.apdesi-backend.tls=true"
+      - "traefik.http.routers.apdesi-backend.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.apdesi-backend.service=apdesi-backend-svc"
+      # ── HTTP → HTTPS redirect router ──────────────────────────────────
+      - "traefik.http.routers.apdesi-backend-http.rule=Host(`api-backend.zmidevelopment.com`)"
+      - "traefik.http.routers.apdesi-backend-http.entrypoints=web"
+      - "traefik.http.routers.apdesi-backend-http.middlewares=redirect-to-https"
+      # ── Redirect middleware ────────────────────────────────────────────
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true"
+      # ── Backend service ───────────────────────────────────────────────
+      - "traefik.http.services.apdesi-backend-svc.loadbalancer.server.port=3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  traefik:
+    external: true
